@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Mariner Kart</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <!-- Settings Toggle -->
+        <div id="settings-trigger">
+            <button id="settings-toggle-btn">OPTS</button>
+        </div>
+
+        <!-- Settings Panel (Hidden by default) -->
+        <div id="settings-panel" class="hidden">
+            <h2 class="settings-title">SETTINGS</h2>
+            <div class="setting-item">
+                <label>STEERING SENSITIVITY</label>
+                <input type="range" id="setting-sensitivity" min="0.1" max="2.0" step="0.1" value="1.0">
+            </div>
+            <div class="setting-item">
+                <label>RESOLUTION (DPI)</label>
+                <input type="range" id="setting-resolution" min="0.5" max="2.0" step="0.25" value="1.0">
+            </div>
+            <div class="setting-item">
+                <label>CPU DIFFICULTY</label>
+                <select id="setting-difficulty">
+                    <option value="easy">EASY</option>
+                    <option value="normal" selected>NORMAL</option>
+                    <option value="hard">HARD</option>
+                    <option value="expert">EXPERT</option>
+                </select>
+            </div>
+            <button id="settings-close">CLOSE</button>
+        </div>
+
+        <!-- Dashboard (Speedometer & Stats) -->
+        <div id="dashboard">
+            <div class="stat-box speed-box">
+                <div class="label">SPEED</div>
+                <div class="value" id="speed-display">0</div>
+                <div class="unit">km/h</div>
+            </div>
+
+            <div class="stat-box lap-box">
+                <div class="label">LAP</div>
+                <div class="value" id="lap-display">1<span class="total">/3</span></div>
+            </div>
+
+            <div class="stat-box time-box">
+                <div class="label">TIME</div>
+                <div class="value" id="time-display">00:00.00</div>
+            </div>
+        </div>
+
+        <!-- Item Container -->
+        <div id="item-container">
+            <div id="current-item" class="item-slot empty">
+                <span>ITEM</span>
+            </div>
+        </div>
+
+        <!-- Controls Guide -->
+        <div id="controls-guide">
+            <div class="key-row">
+                <div class="key">W</div><span class="key-desc">ACCEL</span>
+            </div>
+            <div class="key-row">
+                <div class="key">S</div><span class="key-desc">BRAKE</span>
+            </div>
+            <div class="key-row">
+                <div class="key">A</div>
+                <div class="key">D</div><span class="key-desc">STEER</span>
+            </div>
+            <div class="key-row">
+                <div class="key wide">SHIFT</div><span class="key-desc">DRIFT</span>
+            </div>
+            <div class="key-row">
+                <div class="key wide">SPACE</div><span class="key-desc">ITEM</span>
+            </div>
+        </div>
+
+        <!-- Countdown Overlay -->
+        <div id="overlay-message">
+            <div id="stage-selector">
+                <h1 class="menu-title">SELECT STAGE</h1>
+                <div class="stage-options">
+                    <button class="stage-btn" data-stage="neon">
+                        <span class="btn-glow"></span>
+                        <div class="stage-info">
+                            <div class="name">NEON CIRCUIT</div>
+                            <div class="desc">CYBERPUNK CITY</div>
+                        </div>
+                    </button>
+                    <button class="stage-btn" data-stage="tropical">
+                        <span class="btn-glow"></span>
+                        <div class="stage-info">
+                            <div class="name">TROPICAL PEAK</div>
+                            <div class="desc">BEACH & SUNSET</div>
+                        </div>
+                    </button>
+                    <button class="stage-btn" data-stage="lava">
+                        <span class="btn-glow"></span>
+                        <div class="stage-info">
+                            <div class="name">LAVA CANYON</div>
+                            <div class="desc">VOLCANIC HEAT</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div id="message-text" class="hidden">READY</div>
+        </div>
+    </div>
+
+    <!-- Game Scripts -->
+    <script type="module" src="game.js"></script>
+</body>
+
+</html>
